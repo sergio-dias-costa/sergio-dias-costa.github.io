@@ -251,7 +251,8 @@
     if (e.evaluation) {
       ev = '<div class="evalcard"><h4>' + esc(u('eval_title')) + '</h4><table>' + EVALUATION.rows.map(function (r) { return '<tr><td>' + esc(t(r)) + '</td><td>' + esc(t(EVALUATION.grade)) + '</td></tr>'; }).join('') + '</table><q>' + esc(EVALUATION.comment) + '</q><small>' + esc(t(EVALUATION.note)) + '</small></div>';
     }
-    return '<div class="tl' + (e.now ? ' is-now' : '') + '"><span class="tl__years">' + esc(t(e.years)) + '</span><h3>' + esc(t(e.title)) + '</h3><div class="tl__where">' + esc(t(e.where)) + '</div><p>' + esc(t(e.d)) + '</p>' + (links ? '<div class="tl__links">' + links + '</div>' : '') + ev + '</div>';
+    var sk = e.skills ? '<div class="tl__skills"><span class="h-sm">' + esc(u('skills_gained')) + '</span><div class="chips">' + (e.skills[lang] || e.skills.en).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div></div>' : '';
+    return '<div class="tl' + (e.now ? ' is-now' : '') + '"><span class="tl__years">' + esc(t(e.years)) + '</span><h3>' + esc(t(e.title)) + '</h3><div class="tl__where">' + esc(t(e.where)) + '</div><p>' + esc(t(e.d)) + '</p>' + sk + (links ? '<div class="tl__links">' + links + '</div>' : '') + ev + '</div>';
   }
   function viewJourney(tab) {
     tab = tab || 'education';
@@ -268,7 +269,7 @@
     var quals = QUALITIES.map(function (q) { return '<a class="chip" href="#/skills/qualities">' + esc(t(q.name)) + '</a>'; }).join('');
     var html = '<div class="about"><aside class="about__side"><img src="assets/img/portrait.jpg" alt="Sérgio Dias Costa"><div class="stack" style="gap:8px"><strong style="font-size:19px">Sérgio Dias Costa</strong><span style="color:var(--muted);font-size:15px">M1 · ' + esc(u('hero_meta')) + '</span>' +
       '<ul class="origins" style="justify-content:flex-start;margin-top:6px">' + [['pt', 'o_born'], ['lu', 'o_raised'], ['fr', 'o_study']].map(function (o) { return '<li>' + FLAGS[o[0]] + esc(u(o[1])) + '</li>'; }).join('') + '</ul>' +
-      '<div class="chips mt-s"><a class="chip" href="' + cvHref() + '" download>' + icon('down', 'i') + esc(u('cv_title')) + '</a><a class="chip" href="#/contact">' + icon('mail', 'i') + esc(u('nav_contact')) + '</a></div></div></aside>' +
+      '<div class="chips mt-s"><a class="chip" href="' + cvHref() + '" download>' + icon('down', 'i') + esc(u('cv_title')) + '</a><a class="chip" href="#/documents">' + icon('doc', 'i') + esc(u('nav_docs')) + '</a><a class="chip" href="#/contact">' + icon('mail', 'i') + esc(u('nav_contact')) + '</a></div></div></aside>' +
       '<div class="stack" style="gap:36px"><div><h2 class="h-xl">' + esc(u('a_title')) + '</h2></div>' +
       '<section><div class="h-sm">' + esc(u('a_story_h')) + '</div><div class="story mt-s">' + story + '</div></section>' +
       '<section class="callout"><div class="pd__block"><h3>' + esc(u('a_look_h')) + '</h3><p>' + esc(t(ABOUT.look)) + '</p></div></section>' +
@@ -303,7 +304,7 @@
         '<div class="cbox"><span class="h-sm">' + LI + esc(u('c_linkedin')) + '</span><a href="' + SITE.linkedin + '" target="_blank" rel="noopener">' + SITE.linkedinShort + '</a></div>' +
         '<div class="cbox"><span class="h-sm">' + icon('pin', 'i') + esc(u('c_based')) + '</span><span class="val">' + esc(u('c_based_v')) + '</span></div>' +
       '</div>' +
-      '<div class="chips mt-m"><a class="btn btn--primary btn--sm" href="' + SITE.cv.en + '" download>' + icon('down', 'i') + esc(u('cv_en')) + '</a><a class="btn btn--ghost btn--sm" href="' + SITE.cv.fr + '" download>' + icon('down', 'i') + esc(u('cv_fr')) + '</a></div>';
+      '<div class="chips mt-m"><a class="btn btn--primary btn--sm" href="' + SITE.cv.en + '" download>' + icon('down', 'i') + esc(u('cv_en')) + '</a><a class="btn btn--ghost btn--sm" href="' + SITE.cv.fr + '" download>' + icon('down', 'i') + esc(u('cv_fr')) + '</a><a class="btn btn--ghost btn--sm" href="#/documents">' + icon('doc', 'i') + esc(u('nav_docs')) + ' →</a></div>';
     openSheet(u('c_title'), html);
     $$('[data-copy]', content).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -312,6 +313,30 @@
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done); else done();
       });
     });
+  }
+
+  function docCard(href, title, meta, extra, dl) {
+    return '<div class="doc"><a class="doc__main" href="' + href + '"' + (dl ? ' download' : ' target="_blank" rel="noopener"') + '>' + icon(dl ? 'down' : 'doc', '') + '<div><b>' + esc(title) + '</b>' + (meta ? '<span>' + esc(meta) + '</span>' : '') + '</div></a>' + (extra || '') + '</div>';
+  }
+  function viewDocs() {
+    var L = { en: 'English', fr: 'Français', de: 'Deutsch', pt: 'Português' };
+    var cvs = docCard(SITE.cv.en, u('cv_en'), 'PDF · English', '', true) + docCard(SITE.cv.fr, u('cv_fr'), 'PDF · Français', '', true);
+    var pf = DOCS.portfolio ? Object.keys(DOCS.portfolio).map(function (k) { return docCard(DOCS.portfolio[k], u('d_pdf_t'), 'PDF · ' + L[k], '', true); }).join('') : '';
+    var reps = DOCS.reports.map(function (r) {
+      var p = r.project ? projById(r.project) : null;
+      var title = p ? t(p.title) : t(r.title);
+      var meta = 'PDF · ' + u(r.kind === 'group' ? 'd_group' : 'd_indiv') + ' · ' + u('report_fr');
+      var extra = p ? '<a class="doc__link" href="#/projects/' + p.id + '">' + esc(u('d_see')) + ' →</a>' : '<a class="doc__link" href="#/journey/experience">' + esc(u('j_title')) + ' →</a>';
+      return docCard(r.href, title, meta, extra);
+    }).join('');
+    var evals = '<div class="doc"><a class="doc__main" href="#/journey/experience">' + icon('check', '') + '<div><b>' + esc(u('d_eval_t')) + '</b><span>' + esc(u('d_eval_p')) + '</span></div></a></div>';
+    var dips = DOCS.diplomas.length ? '<h3 class="h-md mt-l">' + esc(u('d_dipl')) + '</h3><div class="docgrid mt-s">' + DOCS.diplomas.map(function (d) { return docCard(d.href, t(d.title), d.year ? String(d.year) : ''); }).join('') + '</div>' : '';
+    var html = '<div class="stack"><h2 class="h-xl">' + esc(u('d_title')) + '</h2><p class="lead">' + esc(u('d_intro')) + '</p></div>' +
+      '<h3 class="h-md mt-l">' + esc(u('d_cv')) + '</h3><div class="docgrid mt-s">' + cvs + pf + '</div>' +
+      '<h3 class="h-md mt-l">' + esc(u('d_reports')) + '</h3><div class="docgrid mt-s">' + reps + '</div>' +
+      dips +
+      '<h3 class="h-md mt-l">' + esc(u('d_eval')) + '</h3><div class="docgrid mt-s">' + evals + '</div>';
+    openSheet(u('d_title'), html);
   }
 
   /* ---------- Router ---------- */
@@ -330,6 +355,7 @@
       case 'hobbies': viewHobbies(); break;
       case 'travel': viewTravel(); break;
       case 'contact': viewContact(); break;
+      case 'documents': viewDocs(); break;
       default: if (isOpen) closeSheet();
     }
   }
