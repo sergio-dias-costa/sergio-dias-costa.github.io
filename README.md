@@ -20,3 +20,4 @@ Personal portfolio (EN · FR · DE · PT) of Sérgio Dias Costa, M1 student in P
   A “Diplomas and transcripts” section then appears in Documents.
 - **PDF versions:** after changing texts, open `https://sergio-dias-costa.github.io/print.html?lang=fr` (or `en`, `de`, `pt`), choose Print → Save as PDF (A4, background graphics on, headers and footers off, default margins; Chrome or Edge give the best result), and replace `assets/docs/Portfolio-Sergio-Dias-Costa-FR.pdf` (or EN, DE, PT).
 - **Date at the bottom:** `SITE.updated` at the top of `content.js`.
+- **After an update:** change the `?v=…` tag on the CSS/JS links in `index.html` (and `print.html`) so browsers load the new files at once.
