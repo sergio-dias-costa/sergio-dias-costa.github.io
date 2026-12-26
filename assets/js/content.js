@@ -16,6 +16,7 @@ window.SITE = {
 window.UI = {
   en: {
     langName: 'English',
+    skip: 'Skip to content', a_prev: 'Previous', a_next: 'Next', a_lang: 'Language', a_nav: 'Main menu',
     d_pdf_t: 'This portfolio as a PDF',
     d_dipl: 'Diplomas and transcripts',
     skills_gained: 'Skills used and gained',
@@ -94,6 +95,7 @@ window.UI = {
   },
   fr: {
     langName: 'Français',
+    skip: 'Aller au contenu', a_prev: 'Précédent', a_next: 'Suivant', a_lang: 'Langue', a_nav: 'Menu principal',
     d_pdf_t: 'Ce portfolio en PDF',
     d_dipl: 'Diplômes et relevés de notes',
     skills_gained: 'Compétences mobilisées',
@@ -172,6 +174,7 @@ window.UI = {
   },
   de: {
     langName: 'Deutsch',
+    skip: 'Zum Inhalt springen', a_prev: 'Zurück', a_next: 'Weiter', a_lang: 'Sprache', a_nav: 'Hauptmenü',
     d_pdf_t: 'Dieses Portfolio als PDF',
     d_dipl: 'Zeugnisse und Notenübersichten',
     skills_gained: 'Eingesetzte Kompetenzen',
@@ -250,6 +253,7 @@ window.UI = {
   },
   pt: {
     langName: 'Português',
+    skip: 'Saltar para o conteúdo', a_prev: 'Anterior', a_next: 'Seguinte', a_lang: 'Língua', a_nav: 'Menu principal',
     d_pdf_t: 'Este portfólio em PDF',
     d_dipl: 'Diplomas e certificados de notas',
     skills_gained: 'Competências mobilizadas',
@@ -951,6 +955,7 @@ window.DOCS = {
     { href: 'assets/docs/report-internship-cactus-2025.pdf', kind: 'indiv',
       title: { en: 'Internship report, Cactus Echternach (2025)', fr: 'Rapport de stage, Cactus Echternach (2025)', de: 'Praktikumsbericht, Cactus Echternach (2025)', pt: 'Relatório de estágio, Cactus Echternach (2025)' } }
   ],
+  portfolio: { en: 'assets/docs/Portfolio-Sergio-Dias-Costa-EN.pdf', fr: 'assets/docs/Portfolio-Sergio-Dias-Costa-FR.pdf', de: 'assets/docs/Portfolio-Sergio-Dias-Costa-DE.pdf', pt: 'assets/docs/Portfolio-Sergio-Dias-Costa-PT.pdf' },
   /* diplomas, transcripts and certificates go here: { href, title: {en, fr, de, pt}, year } */
   diplomas: []
 };
